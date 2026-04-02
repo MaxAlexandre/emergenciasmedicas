@@ -8,7 +8,7 @@
     <div class="col-2" v-if="dados.escala" v-text="dados.escala"></div>
     <div class="col-1" v-if="dados.turno" v-text="dados.turno"></div>
     <div class="col-1">
-      <i class="bi-check2-square" style="cursor: pointer"></i>
+      <i class="bi-check2-square" style="cursor: pointer" @click="adicionarItemEquipe"></i>
     </div>
     <br>
   </div>
@@ -18,7 +18,18 @@
 export default {
   name: 'Item',
   props: {
-    dados: Object
+    dados: Object,
+    tipo: String
+  },
+  methods: {
+    adicionarItemEquipe() {
+      let item = {
+        tipo: this.tipo,
+        dados: this.dados
+      }
+
+      this.$store.commit('setItemEquipe', item)
+    }
   }
 }
 </script>
