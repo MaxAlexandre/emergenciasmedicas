@@ -15,6 +15,8 @@
 </template>
 
 <script>
+import {mapMutations} from "vuex";
+
 export default {
   name: 'Item',
   props: {
@@ -22,13 +24,36 @@ export default {
     tipo: String
   },
   methods: {
+    //...mapMutations(['setItemEquipe']),
+    ...mapMutations({
+      setItemEquipe: "setItemEquipe",
+      setItemEquipeComVerificacao: (commit, payload) => {
+        //camada de lógica
+        /*
+         reserva do item
+         verificar se o item está disponível
+            se sim, marcar no back-end que ele está sendo utilizado para uma equipe
+            se não, apresentar uma msg de controle indicando que o item já está em uso
+        */
+        commit('setItemEquipe', payload)
+
+      }
+    }),
     adicionarItemEquipe() {
       let item = {
         tipo: this.tipo,
         dados: this.dados
       }
 
-      this.$store.commit('setItemEquipe', item)
+      //this.$store.commit('setItemEquipe', item)
+
+      // this.$store.commit({
+      //   type: 'setItemEquipe',
+      //   item
+      // })
+
+      //this.setItemEquipe(item)
+      this.setItemEquipeComVerificacao(item)
     }
   }
 }

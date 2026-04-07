@@ -1,6 +1,6 @@
 <template>
   <div>
-    
+
     <nav class="navbar navbar-light bg-light">
       <div class="container-fluid">
         <a class="navbar-brand" href="#">{{ $store.state.titulo }}</a>
@@ -11,23 +11,23 @@
 
       <div class="row mt-5">
         <div class="col-6 p">
-          <profissionais />
+          <profissionais/>
         </div>
 
         <div class="col-6">
-          <equipamentos />
+          <equipamentos/>
         </div>
       </div>
 
       <div class="row mt-5 mb-5 bg-light p-2">
         <div class="col">
-          <configuracao-equipe />
+          <configuracao-equipe/>
         </div>
       </div>
 
       <div class="row mt-5 mb-5">
         <div class="col">
-          <equipes />
+          <equipes/>
         </div>
       </div>
     </div>
@@ -39,9 +39,10 @@ import ConfiguracaoEquipe from './ConfiguracaoEquipe.vue'
 import Equipamentos from './Equipamentos.vue'
 import Equipes from './Equipes.vue'
 import Profissionais from './Profissionais.vue'
+import {mapMutations} from "vuex";
 
 export default {
-  components: { 
+  components: {
     ConfiguracaoEquipe,
     Equipamentos,
     Equipes,
@@ -50,6 +51,31 @@ export default {
   name: 'Index',
   props: {
     msg: String
+  },
+  methods: {
+    ...mapMutations(['setEnfermeiros', 'setMedicos', 'setSocorristas', 'setCarros', 'setTelefones', 'setkitsDeReanimacao'])
+  },
+  created() {
+    fetch('http://localhost:3000/enfermeiros')
+        .then(response => response.json())
+        .then(dados => this.setEnfermeiros(dados))
+
+    fetch('http://localhost:3000/socorristas')
+        .then(response => response.json())
+        .then(dados => this.setSocorristas(dados))
+
+    fetch('http://localhost:3000/medicos')
+        .then(response => response.json())
+        .then(dados => this.setMedicos(dados))
+
+    fetch('http://localhost:3000/equipamentos')
+        .then(response => response.json())
+        .then(dados => {
+          this.setCarros(dados.carros)
+          this.setTelefones(dados.telefones)
+          this.setkitsDeReanimacao(dados.kitsDeReanimacao)
+        })
+
   }
 }
 </script>
