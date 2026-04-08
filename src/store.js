@@ -42,12 +42,12 @@ export default new Vuex.Store({
             let t = item.tipo
             let d = item.dados
 
-            if(t === 'enfermeiros') state.equipe.enfermeiro = d.nome
-            if(t === 'socorristas') state.equipe.socorrista = d.nome
-            if(t === 'medicos') state.equipe.medico = d.nome
-            if(t === 'carros') state.equipe.carro = d.placa
-            if(t === 'telefones') state.equipe.telefone = d.telefone
-            if(t === 'kits-de-reanimacao') state.equipe.kitDeReanimacao = d.kit
+            if (t === 'enfermeiros') state.equipe.enfermeiro = d.nome
+            if (t === 'socorristas') state.equipe.socorrista = d.nome
+            if (t === 'medicos') state.equipe.medico = d.nome
+            if (t === 'carros') state.equipe.carro = d.placa
+            if (t === 'telefones') state.equipe.telefone = d.telefone
+            if (t === 'kits-de-reanimacao') state.equipe.kitDeReanimacao = d.kit
         },
         setEnfermeiros: (state, payload) => {
             state.enfermeiros = payload
@@ -65,13 +65,39 @@ export default new Vuex.Store({
             state.equipamentos.carros = payload
         },
 
-        setTelefones: (state, payload) => {
-            state.equipamentos.telefones = payload
+        setTelefones: (state, telefones) => {
+            state.equipamentos.telefones = telefones
         },
 
         setkitsDeReanimacao: (state, payload) => {
             state.equipamentos.kitsDeReanimacao = payload
         },
 
+    },
+    actions: {
+        fetchEquipamentos(context) {
+
+            fetch('http://localhost:3000/equipamentos')
+                .then(response => response.json())
+                .then(dados => {
+                    context.commit('setCarros', dados.carros)
+                    context.commit('setTelefones', dados.telefones)
+                    context.commit('setkitsDeReanimacao', dados.kitsDeReanimacao)
+                })
+
+        },
+        fetchProfissionais(context) {
+            fetch('http://localhost:3000/enfermeiros')
+                .then(response => response.json())
+                .then(dados => context.commit('setEnfermeiros', dados))
+
+            fetch('http://localhost:3000/socorristas')
+                .then(response => response.json())
+                .then(dados => context.commit('setSocorristas', dados))
+
+            fetch('http://localhost:3000/medicos')
+                .then(response => response.json())
+                .then(dados => context.commit('setMedicos', dados))
+        }
     }
 })
